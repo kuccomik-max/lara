@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buon Compleanno Amore ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 3em;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin: 40px 0 20px;
+      color: #fff;
+    }
+
+    section {
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      width: 90%;
+      max-width: 900px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: transform 0.5s, box-shadow 0.5s;
+      filter: brightness(0.95);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 182, 193, 0.8);
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      color: #ff3366;
+      animation: fall 5s linear infinite;
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Pulsante sorpresa */
+    button {
+      background-color: #ff6b81;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 40px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 30px;
+    }
+
+    button:hover {
+      background-color: #ff4757;
+      transform: scale(1.05);
+    }
+
+    #lettera {
+      display: none;
+      font-size: 1.4em;
+      margin-top: 20px;
+      background: rgba(255,255,255,0.15);
+      padding: 20px;
+      border-radius: 20px;
+      width: 80%;
+      max-width: 600px;
+      line-height: 1.6em;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    footer {
+      margin: 40px 0 20px;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Buon Compleanno Amore Mio ❤️</h1>
+  <p>Ogni giorno con te è speciale, ma oggi voglio dirti quanto sei unica per me.</p>
+
+  <!-- Tu, la tua bellezza -->
+  <section>
+    <h2>🌹 Tu e la tua bellezza 🌹</h2>
+    <div class="gallery">
+      <img src="tu1.jpg.jpg" alt="Tu 1" />
+      <img src="tu2.jpg.jpg" alt="Tu 2" />
+    </div>
+  </section>
+
+  <!-- Noi eleganti -->
+  <section>
+    <h2>✨ I più belli ✨</h2>
+    <div class="gallery">
+      <img src="eleganti1.jpg.jpg" alt="Noi eleganti 1" />
+      <img src="eleganti2.jpg.jpg" alt="Noi eleganti 2" />
+    </div>
+  </section>
+
+  <!-- Noi quando facciamo gli stupidi -->
+  <section>
+    <h2>😂 Noi quando facciamo gli stupidi 😂</h2>
+    <div class="gallery">
+      <img src="stupidi1.jpg.jpg" alt="Noi stupidi 1" />
+      <img src="stupidi2.jpg.jpg" alt="Noi stupidi 2" />
+    </div>
+  </section>
+
+  <!-- Noi che ci amiamo -->
+  <section>
+    <h2>🤍 Noi che ci amiamo 🤍</h2>
+    <div class="gallery">
+      <img src="amore1.jpg.jpg" alt="Noi che ci amiamo 1" />
+      <img src="amore2.jpg.jpg" alt="Noi che ci amiamo 2" />
+    </div>
+  </section>
+
+  <!-- Lettera finale -->
+  <section>
+    <h2>💌 Un messaggio per te 💌</h2>
+    <button onclick="apriLettera()">Apri la lettera 💕</button>
+    <div id="lettera">
+      Amore mio,bimba,larettina sai quanto io ti amo e ti voglio bene,vali davvero tanto per me
+      sei tanto tanto speciale,sei il mio desiderio che esprimo quando vedo una stella cadente
+      sei il mio portafortuna,sei il mondo per me amore. 🤍🤍🤍
+    </div>
+  </section>
+
+  <footer>Con tutto il mio amore, per sempre 🤍</footer>
+
+  <script>
+    // Cuori che cadono
+    function creaCuore() {
+      const cuore = document.createElement("div");
+      cuore.classList.add("heart");
+      cuore.innerHTML = "🤍";
+      cuore.style.left = Math.random() * 100 + "vw";
+      cuore.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(cuore);
+      setTimeout(() => cuore.remove(), 5000);
+    }
+    setInterval(creaCuore, 300);
+
+    // Lettera sorpresa
+    function apriLettera() {
+      document.getElementById("lettera").style.display = "block";
+    }
+  </script>
+</body>
+</html>
